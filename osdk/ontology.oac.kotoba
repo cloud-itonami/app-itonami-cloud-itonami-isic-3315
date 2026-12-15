@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3315
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.transportequipmentrepairops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3315")
+  (:iri-base "https://itonami.cloud/ns/transport-equipment-repair-ops#")
+
+  (class :transport-equipment-repair-ops/RepairAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/assetId)
+    (:required [:transport-equipment-repair-ops/assetId :transport-equipment-repair-ops/assetType :transport-equipment-repair-ops/registrationNumber :transport-equipment-repair-ops/operatorOrganization :transport-equipment-repair-ops/seaworthinessStatus :transport-equipment-repair-ops/lastInspectionDate :transport-equipment-repair-ops/isOperational])
+    (:invariant "Every proposal must carry a confidenceScore and be marked propose-only until governor-approved.")
+    (:meaning "Proposal-only LLM advisor that suggests repair actions; never executes or approves."))
+
+  (class :transport-equipment-repair-ops/RepairProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/proposalId)
+    (:required [:transport-equipment-repair-ops/proposalId :transport-equipment-repair-ops/proposedActions :transport-equipment-repair-ops/estimatedDurationHours :transport-equipment-repair-ops/estimatedCost :transport-equipment-repair-ops/confidenceScore :transport-equipment-repair-ops/generatedAt :transport-equipment-repair-ops/isApproved :transport-equipment-repair-ops/assetId])
+    (:invariant "No proposal may bypass all four gate types (closed-op-allowlist, asset-verification, legal-basis, unresolved-concern).")
+    (:meaning "Closed-operation allowlist and hard-gate enforcer that blocks non-compliant proposals."))
+
+  (class :transport-equipment-repair-ops/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/gateId)
+    (:required [:transport-equipment-repair-ops/gateId :transport-equipment-repair-ops/gateType :transport-equipment-repair-ops/gateResult :transport-equipment-repair-ops/gateReason :transport-equipment-repair-ops/checkedAt :transport-equipment-repair-ops/isBlocking :transport-equipment-repair-ops/proposalId])
+    (:invariant "An asset with expired seaworthiness/airworthiness certification must be flagged before any proposal proceeds.")
+    (:meaning "Validates that the asset registration, inspection status, and operational state match the repair scope."))
+
+  (class :transport-equipment-repair-ops/RepairSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/scheduleId)
+    (:required [:transport-equipment-repair-ops/scheduleId :transport-equipment-repair-ops/scheduledStart :transport-equipment-repair-ops/scheduledEnd :transport-equipment-repair-ops/assignedTechnician :transport-equipment-repair-ops/bayNumber :transport-equipment-repair-ops/isCompleted :transport-equipment-repair-ops/proposalId])
+    (:invariant "Ledger entries are append-only; once sealed (isImmutable=true), no mutation is permitted.")
+    (:meaning "Immutable, append-only event log ensuring full traceability of every coordination action."))
+
+  (class :transport-equipment-repair-ops/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/ledgerEntryId)
+    (:required [:transport-equipment-repair-ops/ledgerEntryId :transport-equipment-repair-ops/eventType :transport-equipment-repair-ops/eventPayload :transport-equipment-repair-ops/actorIdentity :transport-equipment-repair-ops/occurredAt :transport-equipment-repair-ops/isImmutable :transport-equipment-repair-ops/assetId])
+    (:invariant "No action type may directly control physical repair equipment or issue airworthiness/seaworthiness/rail-safety certifications.")
+    (:meaning "Enforces that this actor never operates repair equipment or signs off on certification decisions."))
+
+  (class :transport-equipment-repair-ops/NotificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:transport-equipment-repair-ops/DomainGovernedArtifact])
+    (:primary-key :transport-equipment-repair-ops/notificationId)
+    (:required [:transport-equipment-repair-ops/notificationId :transport-equipment-repair-ops/channel :transport-equipment-repair-ops/recipientAddress :transport-equipment-repair-ops/messageSubject :transport-equipment-repair-ops/sentAt :transport-equipment-repair-ops/isDelivered :transport-equipment-repair-ops/scheduleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a coordination notification dispatched to stakeholders (operators, technicians, regulators) about repair status changes."))
+
+  (relation :transport-equipment-repair-ops/assetHasRepairProposal
+    (:from :transport-equipment-repair-ops/RepairAsset)
+    (:to :transport-equipment-repair-ops/RepairProposal)
+    (:foreign-key :transport-equipment-repair-ops/assetId))
+
+  (relation :transport-equipment-repair-ops/proposalPassedGovernorGate
+    (:from :transport-equipment-repair-ops/RepairProposal)
+    (:to :transport-equipment-repair-ops/GovernorGate)
+    (:foreign-key :transport-equipment-repair-ops/proposalId))
+
+  (relation :transport-equipment-repair-ops/proposalScheduledFor
+    (:from :transport-equipment-repair-ops/RepairProposal)
+    (:to :transport-equipment-repair-ops/RepairSchedule)
+    (:foreign-key :transport-equipment-repair-ops/proposalId))
+
+  (relation :transport-equipment-repair-ops/scheduleTriggeredNotification
+    (:from :transport-equipment-repair-ops/RepairSchedule)
+    (:to :transport-equipment-repair-ops/NotificationRecord)
+    (:foreign-key :transport-equipment-repair-ops/scheduleId))
+
+  (relation :transport-equipment-repair-ops/assetRecordedInAuditLedger
+    (:from :transport-equipment-repair-ops/RepairAsset)
+    (:to :transport-equipment-repair-ops/AuditLedgerEntry)
+    (:foreign-key :transport-equipment-repair-ops/assetId))
+
+  (action :transport-equipment-repair-ops/generate-repair-proposal
+    (:target :transport-equipment-repair-ops/RepairProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the Repair Advisor to produce a proposal-only repair plan for a given asset. The proposal is never auto-approved."))
+
+  (action :transport-equipment-repair-ops/run-governor-gate-check
+    (:target :transport-equipment-repair-ops/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the closed-op-allowlist, asset-verification, legal-basis, and unresolved-concern hard gates against a pending proposal."))
+
+  (action :transport-equipment-repair-ops/approve-repair-proposal
+    (:target :transport-equipment-repair-ops/RepairProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually approve a governor-passed proposal to proceed to scheduling. Requires human operator sign-off."))
+
+  (action :transport-equipment-repair-ops/schedule-repair-job
+    (:target :transport-equipment-repair-ops/RepairSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an approved proposal to a time slot, bay, and technician for execution."))
+
+  (action :transport-equipment-repair-ops/dispatch-coordination-notification
+    (:target :transport-equipment-repair-ops/NotificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Send a status-change notification to relevant stakeholders about a repair event."))
+
+  (action :transport-equipment-repair-ops/append-audit-ledger-entry
+    (:target :transport-equipment-repair-ops/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable coordination event to the append-only audit ledger for traceability and compliance."))
+
+)
