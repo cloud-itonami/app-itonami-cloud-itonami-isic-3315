@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairProposal } from './RepairProposal.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic3315ConceptNode } from './Isic3315ConceptNode.js';
+import type { Isic3315Receipt } from './Isic3315Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairAsset {
+export namespace Isic3315SchemeEntry {
   export type PropertyKeys =
-    | 'assetId'
-    | 'assetType'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInspectionDate'
-    | 'operatorOrganization'
-    | 'registrationNumber'
-    | 'seaworthinessStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly repairProposals: RepairProposal.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic3315ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic3315Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly assetId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssetType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace RepairAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorOrganization'
+     *   display name: 'RevisionLabel'
      */
-    readonly operatorOrganization: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'SchemeCode'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeaworthinessStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly seaworthinessStatus: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace RepairAsset {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairAsset, RepairAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3315SchemeEntry, Isic3315SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairAsset.Props = keyof RepairAsset.Props,
-  > = $Osdk.Instance<RepairAsset, OPTIONS, K>;
+    K extends keyof Isic3315SchemeEntry.Props = keyof Isic3315SchemeEntry.Props,
+  > = $Osdk.Instance<Isic3315SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairAsset.Props = keyof RepairAsset.Props,
+    K extends keyof Isic3315SchemeEntry.Props = keyof Isic3315SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairAsset extends $ObjectTypeDefinition {
+export interface Isic3315SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairAsset';
-  primaryKeyApiName: 'assetId';
+  apiName: 'Isic3315SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairAsset.ObjectSet;
-    props: RepairAsset.Props;
-    linksType: RepairAsset.Links;
-    strictProps: RepairAsset.StrictProps;
-    requiredProps: 'assetId';
-    apiName: 'RepairAsset';
-    description: 'A transport equipment asset (ship, boat, aircraft, spacecraft, locomotive, or rolling stock) submitted for repair under ISIC 3315.';
-    displayName: 'Repair Asset';
+    objectSet: Isic3315SchemeEntry.ObjectSet;
+    props: Isic3315SchemeEntry.Props;
+    linksType: Isic3315SchemeEntry.Links;
+    strictProps: Isic3315SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic3315SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-3315).';
+    displayName: 'ISIC-3315 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface RepairAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      repairProposals: $ObjectMetadata.Link<RepairProposal, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic3315ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic3315Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assetId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'CanonicalParentScheme'
        */
-      assetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssetType'
+       *   display name: 'CanonicalTargetId'
        */
-      assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface RepairAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorOrganization'
+       *   display name: 'RevisionLabel'
        */
-      operatorOrganization: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'SchemeCode'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeaworthinessStatus'
+       *   display name: 'SchemeEntryId'
        */
-      seaworthinessStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface RepairAsset extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairAsset';
+    rid: 'ri.Isic3315SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'assetId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairAsset = {
+export const Isic3315SchemeEntry = {
   type: 'object',
-  apiName: 'RepairAsset',
+  apiName: 'Isic3315SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assetId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairAsset',
+    rid: 'ri.Isic3315SchemeEntry',
   },
-} satisfies RepairAsset & { internalDoNotUseMetadata: { rid: string } } as RepairAsset;
+} satisfies Isic3315SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic3315SchemeEntry;

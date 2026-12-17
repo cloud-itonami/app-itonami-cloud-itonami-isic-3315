@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  approveRepairProposal,
-  dispatchCoordinationNotification,
-  generateRepairProposal,
-  runGovernorGateCheck,
-  scheduleRepairJob,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  GovernorGate,
-  NotificationRecord,
-  RepairAsset,
-  RepairProposal,
-  RepairSchedule,
+  RepositoryAnchor,
+  Isic3315ConceptNode,
+  Isic3315CrosswalkEdge,
+  Isic3315Receipt,
+  Isic3315SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
