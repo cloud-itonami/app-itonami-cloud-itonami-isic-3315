@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairSchedule } from './RepairSchedule.js';
+import type { Isic3315ConceptNode } from './Isic3315ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NotificationRecord {
+export namespace Isic3315CrosswalkEdge {
   export type PropertyKeys =
-    | 'channel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'messageSubject'
-    | 'notificationId'
-    | 'recipientAddress'
-    | 'scheduleId'
-    | 'sentAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly schedule: $SingleLinkAccessor<RepairSchedule>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3315ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Channel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace NotificationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'MappingRelation'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MessageSubject'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly messageSubject: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NotificationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly notificationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientAddress'
+     *   display name: 'TargetConceptCode'
      */
-    readonly recipientAddress: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly scheduleId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SentAt'
-     */
-    readonly sentAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace NotificationRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NotificationRecord, NotificationRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3315CrosswalkEdge, Isic3315CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NotificationRecord.Props = keyof NotificationRecord.Props,
-  > = $Osdk.Instance<NotificationRecord, OPTIONS, K>;
+    K extends keyof Isic3315CrosswalkEdge.Props = keyof Isic3315CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3315CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NotificationRecord.Props = keyof NotificationRecord.Props,
+    K extends keyof Isic3315CrosswalkEdge.Props = keyof Isic3315CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NotificationRecord extends $ObjectTypeDefinition {
+export interface Isic3315CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NotificationRecord';
-  primaryKeyApiName: 'notificationId';
+  apiName: 'Isic3315CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NotificationRecord.ObjectSet;
-    props: NotificationRecord.Props;
-    linksType: NotificationRecord.Links;
-    strictProps: NotificationRecord.StrictProps;
-    requiredProps: 'notificationId';
-    apiName: 'NotificationRecord';
-    description: 'A record of a coordination notification dispatched to stakeholders (operators, technicians, regulators) about repair status changes.';
-    displayName: 'Notification Record';
+    objectSet: Isic3315CrosswalkEdge.ObjectSet;
+    props: Isic3315CrosswalkEdge.Props;
+    linksType: Isic3315CrosswalkEdge.Links;
+    strictProps: Isic3315CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3315CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3315 concepts to external registries.';
+    displayName: 'ISIC-3315 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface NotificationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      schedule: $ObjectMetadata.Link<RepairSchedule, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3315ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'notificationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Channel'
+       *   display name: 'CanonicalTargetId'
        */
-      channel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface NotificationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'MappingRelation'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MessageSubject'
+       *   display name: 'OntologyVerificationState'
        */
-      messageSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NotificationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      notificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientAddress'
+       *   display name: 'TargetConceptCode'
        */
-      recipientAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'TargetSchemeCode'
        */
-      scheduleId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SentAt'
-       */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface NotificationRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NotificationRecord';
+    rid: 'ri.Isic3315CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'notificationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NotificationRecord = {
+export const Isic3315CrosswalkEdge = {
   type: 'object',
-  apiName: 'NotificationRecord',
+  apiName: 'Isic3315CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'notificationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NotificationRecord',
+    rid: 'ri.Isic3315CrosswalkEdge',
   },
-} satisfies NotificationRecord & { internalDoNotUseMetadata: { rid: string } } as NotificationRecord;
+} satisfies Isic3315CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3315CrosswalkEdge;

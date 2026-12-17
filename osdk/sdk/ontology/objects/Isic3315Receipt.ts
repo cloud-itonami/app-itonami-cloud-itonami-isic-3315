@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairProposal } from './RepairProposal.js';
-import type { NotificationRecord } from './NotificationRecord.js';
+import type { Isic3315SchemeEntry } from './Isic3315SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairSchedule {
+export namespace Isic3315Receipt {
   export type PropertyKeys =
-    | 'assignedTechnician'
-    | 'bayNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'proposalId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'scheduleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly notifications: NotificationRecord.ObjectSet;
-    readonly proposal: $SingleLinkAccessor<RepairProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3315SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedTechnician'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedTechnician: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BayNumber'
-     */
-    readonly bayNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace RepairSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RootCid'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RepairSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairSchedule, RepairSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3315Receipt, Isic3315Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairSchedule.Props = keyof RepairSchedule.Props,
-  > = $Osdk.Instance<RepairSchedule, OPTIONS, K>;
+    K extends keyof Isic3315Receipt.Props = keyof Isic3315Receipt.Props,
+  > = $Osdk.Instance<Isic3315Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairSchedule.Props = keyof RepairSchedule.Props,
+    K extends keyof Isic3315Receipt.Props = keyof Isic3315Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairSchedule extends $ObjectTypeDefinition {
+export interface Isic3315Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic3315Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairSchedule.ObjectSet;
-    props: RepairSchedule.Props;
-    linksType: RepairSchedule.Links;
-    strictProps: RepairSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'RepairSchedule';
-    description: 'A scheduled repair job linking an approved proposal to a time slot and assigned technician.';
-    displayName: 'Repair Schedule';
+    objectSet: Isic3315Receipt.ObjectSet;
+    props: Isic3315Receipt.Props;
+    linksType: Isic3315Receipt.Links;
+    strictProps: Isic3315Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3315Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3315.';
+    displayName: 'ISIC-3315 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface RepairSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      notifications: $ObjectMetadata.Link<NotificationRecord, true>;
-      proposal: $ObjectMetadata.Link<RepairProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3315SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedTechnician'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedTechnician: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BayNumber'
-       */
-      bayNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface RepairSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RootCid'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'SchemeEntryId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RepairSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairSchedule';
+    rid: 'ri.Isic3315Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairSchedule = {
+export const Isic3315Receipt = {
   type: 'object',
-  apiName: 'RepairSchedule',
+  apiName: 'Isic3315Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairSchedule',
+    rid: 'ri.Isic3315Receipt',
   },
-} satisfies RepairSchedule & { internalDoNotUseMetadata: { rid: string } } as RepairSchedule;
+} satisfies Isic3315Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3315Receipt;
